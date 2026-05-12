@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vibe Fullstack Demo</title>
+  <style>
+    body{font-family:Arial;background:#020617;color:white;display:grid;place-items:center;height:100vh;margin:0}
+    .card{background:#111827;padding:40px;border-radius:20px;text-align:center}
+    h1{color:#a855f7}
+    button{padding:12px 20px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:bold}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Fullstack App Deployed</h1>
+    <p id="msg">Click button to call backend</p>
+    <button onclick="loadMsg()">Call Backend</button>
+  </div>
+
+  <script>
+    async function loadMsg() {
+      const res = await fetch("/api/message");
+      const data = await res.json();
+      document.getElementById("msg").innerText = data.message;
+    }
+  </script>
+</body>
+</html>
